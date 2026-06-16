@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Permainan Hari dalam Bahasa Cina</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .font-header {
+      font-family: 'Fredoka One', cursive;
+    }
+    /* Animasi Goncang jika jawapan salah */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.3s ease-in-out;
+    }
+    /* Pusingan 180 darjah untuk Pemain 1 dalam mod multiplayer */
+    .rotate-180 {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 min-h-screen flex flex-col justify-between overflow-x-hidden text-slate-800">
+
+  <!-- ================= HEADER UTAMA ================= -->
+  <header id="main-header" class="bg-white shadow-md py-3 px-4 flex justify-between items-center z-10">
+    <div class="flex items-center space-x-2">
+      <span class="text-3xl">📅</span>
+      <div>
+        <h1 class="font-header text-xl text-indigo-600 tracking-wide">Hari dalam Bahasa Cina</h1>
+        <p class="text-xs text-slate-500">Mari belajar & bermain!</p>
+      </div>
+    </div>
+    
+    <!-- Menu Atas (Pinyin Toggle & Audio Test) -->
+    <div class="flex items-center space-x-3">
+      <!-- Butang Toggle Pinyin -->
+      <button id="global-pinyin-btn" onclick="togglePinyin()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold py-2 px-3 rounded-full border border-amber-300 transition duration-200 shadow-sm flex items-center space-x-1">
+        <span id="pinyin-status-icon">👁️</span>
+        <span id="pinyin-status-text">Pinyin: AKTIF</span>
+      </button>
+      
+      <!-- Butang Keluar (Hanya muncul semasa bermain) -->
+      <button id="exit-game-btn" onclick="showScreen('screen-home')" class="hidden bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold py-2 px-3 rounded-full transition duration-200">
+        🚪 Keluar
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= UTAMA (KANDUNGAN SKRIN) ================= -->
+  <main class="flex-grow flex items-center justify-center p-4">
+    
+    <!-- 1. SKRIN UTAMA (HOME SCREEN) -->
+    <section id="screen-home" class="w-full max-w-md bg-white rounded-3xl p-6 shadow-xl border border-slate-100 text-center space-y-6">
+      <div class="space-y-2">
+        <div class="inline-block p-4 bg-indigo-100 rounded-full text-5xl animate-bounce">
+          🎯
+        </div>
+        <h2 class="font-header text-2xl text-slate-800">Pilih Mod Permainan</h2>
+        <p class="text-sm text-slate-500">Kuasai sebutan hari "今天是..." (Hari ini ialah...)</p>
+      </div>
+
+      <!-- Kad Rujukan Cepat (Quick Study Sheet) -->
+      <div class="bg-indigo-50 rounded-2xl p-4 text-left border border-indigo-100">
+        <h3 class="font-bold text-indigo-800 text-sm mb-2 flex justify-between items-center">
+          <span>📚 Rujukan Hari (星期 - xīngqī)</span>
+          <button onclick="playWord('星期', 'xīngqī')" class="text-xs bg-indigo-200 text-indigo-800 px-2 py-1 rounded hover:bg-indigo-300 transition">🔊 Sebut</button>
+        </h3>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="flex justify-between p-1 bg-white rounded shadow-xs">
+            <span>Isnin: <strong class="text-indigo-600">星期一</strong></span>
+            <span class="text-slate-400 pinyin-text font-semibold text-[10px]">xīngqīyī</span>
+          </div>
+          <div class="flex justify-between p-1 bg-white rounded shadow-xs">
+            <span>Selasa: <strong class="text-indigo-600">星期二</strong></span>
+            <span class="text-slate-400 pinyin-text font-semibold text-[10px]">xīngqī'èr</span>
+          </div>
+          <div class="flex justify-between p-1 bg-white rounded shadow-xs">
+            <span>Rabu: <strong class="text-indigo-600">星期三</strong></span>
+            <span class="text-slate-400 pinyin-text font-semibold text-[10px]">xīngqīsān</span>
+          </div>
+          <div class="flex justify-between p-1 bg-white rounded shadow-xs">
+            <span>Khamis: <strong class="text-indigo-600">星期四</strong></span>
+            <span class="text-slate-400 pinyin-text font-semibold text-[10px]">xīngqīsì</span>
+          </div>
+          <div class="flex justify-between p-1 bg-white rounded shadow-xs">
+            <span>Jumaat: <strong class="text-indigo-600">星期五</strong></span>
+            <span class="text-slate-400 pinyin-text font-semibold text-[10px]">xīngqīwǔ</span>
+          </div>
+          <div class="flex justify-between p-1 bg-white rounded shadow-xs">
+            <span>Sabtu: <strong class="text-indigo-600">星期六</strong></span>
+            <span class="text-slate-400 pinyin-text font-semibold text-[10px]">xīngqīliù</span>
+          </div>
+          <div class="flex justify-between col-span-2 p-1 bg-amber-50 rounded border border-amber-200 shadow-xs">
+            <span>Ahad: <strong class="text-amber-700">星期日 / 星期天</strong></span>
+            <span class="text-slate-400 pinyin-text font-semibold text-[10px]">xīngqīrì / xīngqītiān</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pilihan Mod Peranti -->
+      <div class="space-y-3">
+        <button onclick="startSinglePlayer()" class="w-full bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg transition duration-200 transform hover:-translate-y-0.5 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <span class="text-2xl">👤</span>
+            <div class="text-left">
+              <div class="font-header">1 PEMAIN (SOLO)</div>
+              <div class="text-xs text-indigo-100 font-normal">Kumpul markah tinggi & elakkan salah sebutan!</div>
+            </div>
+          </div>
+          <span class="text-xl">➔</span>
+        </button>
+
+        <button onclick="startMultiplayer()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg transition duration-200 transform hover:-translate-y-0.5 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <span class="text-2xl">👥</span>
+            <div class="text-left">
+              <div class="font-header">2 PEMAIN (VERSUS)</div>
+              <div class="text-xs text-emerald-100 font-normal">Perlawanan pantas split-screen satu telefon/tablet!</div>
+            </div>
+          </div>
+          <span class="text-xl">➔</span>
+        </button>
+      </div>
+
+      <!-- Kapsul Pembelajaran Kecil -->
+      <div class="text-xs text-slate-400">
+        💡 Formula Utama: <span class="font-bold text-slate-600">今天 (jīntiān - Hari Ini) + 是 (shì - ialah) + Hari</span>
+      </div>
+    </section>
+
+    <!-- 2. SKRIN SATU PEMAIN (SINGLE PLAYER SCREEN) -->
+    <section id="screen-single" class="hidden w-full max-w-md bg-white rounded-3xl p-6 shadow-xl border border-slate-100 flex flex-col space-y-4">
+      <!-- Status Bar -->
+      <div class="flex justify-between items-center text-sm">
+        <!-- Nyawa -->
+        <div class="flex items-center space-x-1 bg-rose-50 px-3 py-1.5 rounded-full border border-rose-100">
+          <span>❤️</span>
+          <span id="sp-lives" class="font-bold text-rose-600">3</span>
+        </div>
+        <!-- Markah -->
+        <div class="flex items-center space-x-1 bg-amber-50 px-3 py-1.5 rounded-full border border-amber-100">
+          <span>⭐</span>
+          <span id="sp-score" class="font-bold text-amber-600">0</span>
+        </div>
+        <!-- Masa -->
+        <div class="flex items-center space-x-1 bg-sky-50 px-3 py-1.5 rounded-full border border-sky-100">
+          <span>⏱️</span>
+          <span id="sp-timer" class="font-bold text-sky-600">15s</span>
+        </div>
+      </div>
+
+      <!-- Bar Kemajuan Soalan -->
+      <div class="w-full bg-slate-100 rounded-full h-2">
+        <div id="sp-progress-bar" class="bg-indigo-500 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <!-- Kad Soalan Utama -->
+      <div id="sp-question-card" class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-2xl p-6 text-center space-y-4 relative shadow-md">
+        <div class="text-xs bg-white/20 inline-block px-3 py-1 rounded-full text-white font-semibold">
+          Soalan <span id="sp-question-num">1</span>/10
+        </div>
+        
+        <!-- Soalan Paparan -->
+        <div class="space-y-2">
+          <p id="sp-question-prompt" class="text-lg font-semibold text-indigo-100">Terjemahkan:</p>
+          <p id="sp-question-target" class="text-2xl font-bold tracking-wide font-header">"Hari ini ialah Khamis"</p>
+        </div>
+
+        <!-- Templat Ayat Struktur -->
+        <div class="bg-white/10 p-3 rounded-xl border border-white/10 inline-flex flex-col items-center justify-center min-w-[200px]">
+          <span class="text-xs text-indigo-200">Struktur Ayat:</span>
+          <div class="flex items-baseline space-x-1 font-header mt-1 text-xl">
+            <span class="flex flex-col items-center">
+              <span class="pinyin-text text-[10px] text-amber-200 font-semibold tracking-normal">jīntiān</span>
+              <span>今天</span>
+            </span>
+            <span class="flex flex-col items-center">
+              <span class="pinyin-text text-[10px] text-amber-200 font-semibold tracking-normal">shì</span>
+              <span>是</span>
+            </span>
+            <span class="border-b-2 border-amber-300 px-4 text-amber-300">______</span>
+          </div>
+        </div>
+
+        <!-- Sebutan Audio Soalan -->
+        <button id="sp-tts-btn" class="absolute bottom-3 right-3 bg-white/20 hover:bg-white/30 text-white rounded-full p-2.5 transition" title="Dengar sebutan penuh">
+          🔊
+        </button>
+      </div>
+
+      <!-- Senarai Pilihan Jawapan -->
+      <div id="sp-options-container" class="grid grid-cols-1 gap-2.5 pt-2">
+        <!-- Butang-butang jawapan akan dijana secara dinamik oleh Javascript -->
+      </div>
+    </section>
+
+    <!-- 3. SKRIN DUA PEMAIN (MULTIPLAYER - SPLIT SCREEN) -->
+    <!-- Memandangkan ia dimainkan bersemuka secara fizikal, skrin dipecahkan kepada dua bahagian -->
+    <section id="screen-multi" class="hidden w-full max-w-lg bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-700 flex flex-col h-[80vh] min-h-[500px]">
+      
+      <!-- KAWASAN PEMAIN 1 (ATAS - TERBALIK 180 DARJAH) -->
+      <div id="player1-area" class="flex-1 bg-amber-50 p-4 flex flex-col justify-between rotate-180 border-b-2 border-dashed border-slate-400 relative">
+        <!-- Header Pemain 1 -->
+        <div class="flex justify-between items-center text-xs">
+          <span class="bg-amber-100 text-amber-800 font-bold px-2.5 py-1 rounded-full border border-amber-200">Pemain 1 (Atas)</span>
+          <span class="text-slate-500 font-bold">Markah: <span id="mp-p1-score" class="text-amber-600 text-sm font-black">0</span>/5</span>
+        </div>
+
+        <!-- Kad Soalan Pemain 1 -->
+        <div class="my-auto text-center space-y-2">
+          <p class="text-xs text-slate-500 font-semibold">Pilih padanan bahasa Cina yang betul bagi:</p>
+          <h3 id="mp-p1-target" class="font-header text-xl text-slate-800">"Hari ini ialah Sabtu"</h3>
+          
+          <div class="flex justify-center space-x-1 text-sm font-bold text-slate-700">
+            <span>今天</span><span>是</span><span class="border-b border-amber-500 text-amber-600">______</span>
+          </div>
+        </div>
+
+        <!-- Butang Jawapan Pemain 1 (Grid 2x2 untuk ruang optimum) -->
+        <div id="mp-p1-options" class="grid grid-cols-2 gap-2 mt-auto">
+          <!-- Butang dijana dinamik -->
+        </div>
+      </div>
+
+      <!-- PEMUTUS SEMPADAN / SKOR BOARD TENGAH -->
+      <div class="bg-slate-800 py-1.5 px-4 flex justify-between items-center text-white text-xs font-bold">
+        <span class="text-indigo-400">P1 ⬆️</span>
+        <span class="bg-slate-700 py-1 px-3 rounded-full text-[10px]">Pemain pertama capai 5 markah menang!</span>
+        <span class="text-emerald-400">⬇️ P2</span>
+      </div>
+
+      <!-- KAWASAN PEMAIN 2 (BAWAH - NORMAL) -->
+      <div id="player2-area" class="flex-1 bg-emerald-50 p-4 flex flex-col justify-between relative">
+        <!-- Header Pemain 2 -->
+        <div class="flex justify-between items-center text-xs">
+          <span class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full border border-emerald-200">Pemain 2 (Bawah)</span>
+          <span class="text-slate-500 font-bold">Markah: <span id="mp-p2-score" class="text-emerald-600 text-sm font-black">0</span>/5</span>
+        </div>
+
+        <!-- Kad Soalan Pemain 2 -->
+        <div class="my-auto text-center space-y-2">
+          <p class="text-xs text-slate-500 font-semibold">Pilih padanan bahasa Cina yang betul bagi:</p>
+          <h3 id="mp-p2-target" class="font-header text-xl text-slate-800">"Hari ini ialah Isnin"</h3>
+          
+          <div class="flex justify-center space-x-1 text-sm font-bold text-slate-700">
+            <span>今天</span><span>是</span><span class="border-b border-emerald-500 text-emerald-600">______</span>
+          </div>
+        </div>
+
+        <!-- Butang Jawapan Pemain 2 -->
+        <div id="mp-p2-options" class="grid grid-cols-2 gap-2 mt-auto">
+          <!-- Butang dijana dinamik -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. MODAL DIALOG (UTK SKOR & KEJAYAAN / KEKALAHAN) -->
+    <div id="game-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-xs hidden flex items-center justify-center p-4 z-50">
+      <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-5 shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-300">
+        <div id="modal-icon" class="text-6xl animate-bounce">🏆</div>
+        
+        <div class="space-y-1">
+          <h3 id="modal-title" class="font-header text-2xl text-slate-800">Tamat Permainan!</h3>
+          <p id="modal-subtitle" class="text-sm text-slate-500">Anda telah menunjukkan usaha yang hebat.</p>
+        </div>
+
+        <!-- Statistik Modal -->
+        <div class="bg-slate-50 rounded-2xl p-4 flex justify-around items-center border border-slate-100">
+          <div>
+            <div class="text-xs text-slate-400">Jumlah Markah</div>
+            <div id="modal-stat-score" class="text-2xl font-black text-indigo-600">0</div>
+          </div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div>
+            <div class="text-xs text-slate-400">Ketepatan</div>
+            <div id="modal-stat-accuracy" class="text-2xl font-black text-emerald-500">100%</div>
+          </div>
+        </div>
+
+        <!-- Butang Tindakan -->
+        <div class="flex space-x-2">
+          <button onclick="showScreen('screen-home')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl transition">
+            🏠 Menu Utama
+          </button>
+          <button id="modal-retry-btn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition">
+            🔄 Main Semula
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER / INFO ================= -->
+  <footer id="main-footer" class="text-center py-4 text-xs text-slate-400 border-t border-slate-100 bg-white">
+    Sesuai untuk aktiviti bilik darjah. Dihasilkan dengan kesan bunyi pintar tanpa muat turun aset.
+  </footer>
+
+  <!-- ================= JAVASCRIPT LOGIK PERMAINAN ================= -->
+  <script>
+    // --- DATA UTAMA HARI (BAHASA CINA, PINYIN, TERJEMAHAN) ---
+    const DAYS_DATA = [
+      { chinese: "星期一", pinyin: "xīngqīyī", malay: "Isnin" },
+      { chinese: "星期二", pinyin: "xīngqī'èr", malay: "Selasa" },
+      { chinese: "星期三", pinyin: "xīngqīsān", malay: "Rabu" },
+      { chinese: "星期四", pinyin: "xīngqīsì", malay: "Khamis" },
+      { chinese: "星期五", pinyin: "xīngqīwǔ", malay: "Jumaat" },
+      { chinese: "星期六", pinyin: "xīngqīliù", malay: "Sabtu" },
+      { chinese: "星期日", pinyin: "xīngqīrì", malay: "Ahad" }
+    ];
+
+    // Alternatif hari Ahad: 星期天 (xīngqītiān) - ditambah secara dinamik
+    const SUNDAY_ALT = { chinese: "星期天", pinyin: "xīngqītiān", malay: "Ahad" };
+
+    // --- KEADAAN STATUS GLOBAL (STATE) ---
+    let state = {
+      pinyinVisible: true,
+      currentMode: 'home', // 'home', 'single', 'multi'
+      
+      // Kedaan Mod 1 Pemain
+      single: {
+        score: 0,
+        lives: 3,
+        currentQuestionIndex: 0,
+        questions: [],
+        correctCount: 0,
+        timerSecs: 15,
+        timerInterval: null
+      },
+
+      // Keadaan Mod 2 Pemain
+      multi: {
+        p1Score: 0,
+        p2Score: 0,
+        p1Question: null,
+        p2Question: null,
+        p1Options: [],
+        p2Options: []
+      }
+    };
+
+    // --- PENGHASIL KESAN BUNYI (WEB AUDIO API) ---
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+
+      if (type === 'correct') {
+        // Melodi tinggi ceria (C5 -> E5 -> G5)
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now); // C5
+        osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+        osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+        osc.start(now);
+        osc.stop(now + 0.35);
+      } 
+      else if (type === 'wrong') {
+        // Nada buzz rendah melorot (130Hz -> 90Hz)
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(130, now);
+        osc.frequency.linearRampToValueAtTime(90, now + 0.25);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } 
+      else if (type === 'victory') {
+        // Fanfare Kemenangan
+        const notes = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
+        notes.forEach((freq, idx) => {
+          const noteOsc = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+          noteOsc.connect(noteGain);
+          noteGain.connect(audioCtx.destination);
+          noteOsc.type = 'sine';
+          noteOsc.frequency.setValueAtTime(freq, now + idx * 0.12);
+          noteGain.gain.setValueAtTime(0.15, now + idx * 0.12);
+          noteGain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.4);
+          noteOsc.start(now + idx * 0.12);
+          noteOsc.stop(now + idx * 0.12 + 0.4);
+        });
+      } 
+      else if (type === 'gameover') {
+        // Kegagalan rendah sedih (220Hz -> 146Hz)
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(146, now + 0.5);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      }
+    }
+
+    // --- SEBUTAN SUARA BAHASA CINA (SPEECH SYNTHESIS) ---
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        // Hentikan sebutan sedia ada dahulu
+        window.speechSynthesis.cancel();
+        
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN'; // Tetapkan ke bahasa Cina
+        utterance.rate = 0.85;    // Kurangkan kelajuan sikit untuk memudahkan murid belajar
+        
+        // Cari suara Bahasa Cina (mandarin) yang tersedia pada peranti
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(voice => voice.lang.includes('zh') || voice.lang.includes('ZH'));
+        if (zhVoice) {
+          utterance.voice = zhVoice;
+        }
+        
+        window.speechSynthesis.speak(utterance);
+      } else {
+        console.warn("Fungsi Sebutan Suara (Speech Synthesis) tidak disokong pada pelayar ini.");
+      }
+    }
+
+    // Pembantu untuk mengaktifkan suara apabila pengguna klik butang rujukan
+    function playWord(word, pinyin) {
+      speakText(word);
+    }
+
+    // Memuatkan suara bersedia pada permulaan (sesetengah pelayar memerlukan pemicu)
+    window.addEventListener('DOMContentLoaded', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+      // Mulakan permainan pada skrin utama
+      showScreen('screen-home');
+      updatePinyinUI();
+    });
+
+    // --- KAWALAN SKRIN ---
+    function showScreen(screenId) {
+      // Sembunyikan semua skrin
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-single').classList.add('hidden');
+      document.getElementById('screen-multi').classList.add('hidden');
+      
+      // Hentikan sebarang timer aktif
+      clearInterval(state.single.timerInterval);
+
+      // Tunjukkan skrin sasaran
+      document.getElementById(screenId).classList.remove('hidden');
+
+      // Kemas kini kedaaan mod global & butang Keluar
+      const exitBtn = document.getElementById('exit-game-btn');
+      const mainHeader = document.getElementById('main-header');
+      const mainFooter = document.getElementById('main-footer');
+
+      if (screenId === 'screen-home') {
+        state.currentMode = 'home';
+        exitBtn.classList.add('hidden');
+        mainHeader.classList.remove('hidden');
+        mainFooter.classList.remove('hidden');
+      } else if (screenId === 'screen-single') {
+        state.currentMode = 'single';
+        exitBtn.classList.remove('hidden');
+        mainHeader.classList.remove('hidden');
+        mainFooter.classList.add('hidden');
+      } else if (screenId === 'screen-multi') {
+        state.currentMode = 'multi';
+        exitBtn.classList.remove('hidden');
+        mainHeader.classList.add('hidden'); // Sembunyikan header untuk ruang maksima multiplayer
+        mainFooter.classList.add('hidden');
+      }
+    }
+
+    // --- TOGGLE PINYIN ---
+    function togglePinyin() {
+      state.pinyinVisible = !state.pinyinVisible;
+      updatePinyinUI();
+    }
+
+    function updatePinyinUI() {
+      const pinyinTextElements = document.querySelectorAll('.pinyin-text');
+      const statusIcon = document.getElementById('pinyin-status-icon');
+      const statusText = document.getElementById('pinyin-status-text');
+
+      if (state.pinyinVisible) {
+        pinyinTextElements.forEach(el => el.classList.remove('invisible'));
+        statusIcon.innerText = '👁️';
+        statusText.innerText = 'Pinyin: AKTIF';
+      } else {
+        pinyinTextElements.forEach(el => el.classList.add('invisible'));
+        statusIcon.innerText = '🙈';
+        statusText.innerText = 'Pinyin: MATI';
+      }
+    }
+
+    // --- RAWAKKAN ARRAY (FISHER-YATES SHUFFLE) ---
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // --- LOGIK: MOD 1 PEMAIN (SINGLE PLAYER) ---
+    function startSinglePlayer() {
+      state.single.score = 0;
+      state.single.lives = 3;
+      state.single.correctCount = 0;
+      state.single.currentQuestionIndex = 0;
+      
+      // Kemas kini UI asas
+      document.getElementById('sp-lives').innerText = state.single.lives;
+      document.getElementById('sp-score').innerText = state.single.score;
+
+      // Bina senarai soalan rawak (Campuran 10 soalan)
+      const shuffledDays = shuffleArray([...DAYS_DATA, SUNDAY_ALT]);
+      state.single.questions = shuffledDays.slice(0, 10);
+
+      showScreen('screen-single');
+      loadSingleQuestion();
+    }
+
+    function loadSingleQuestion() {
+      const idx = state.single.currentQuestionIndex;
+      if (idx >= state.single.questions.length || state.single.lives <= 0) {
+        endGameSingle(true); // Tamat berjaya semua soalan
+        return;
+      }
+
+      // Kunci soalan semasa
+      const question = state.single.questions[idx];
+
+      // Kemas kini UI Header Soalan
+      document.getElementById('sp-question-num').innerText = idx + 1;
+      document.getElementById('sp-progress-bar').style.width = `${((idx + 1) / 10) * 100}%`;
+      document.getElementById('sp-question-target').innerText = `"Hari ini ialah ${question.malay}"`;
+
+      // Konfigurasi sebutan audio untuk butang dengar sebutan soalan penuh
+      const fullChineseText = `今天是${question.chinese}`;
+      const ttsBtn = document.getElementById('sp-tts-btn');
+      ttsBtn.onclick = () => speakText(fullChineseText);
+
+      // Sediakan pilihan jawapan (1 betul, 3 salah)
+      let choices = [question];
+      const otherDays = (question.chinese.includes("星期日") || question.chinese.includes("星期天")) 
+        ? DAYS_DATA.filter(d => !d.chinese.includes("星期日"))
+        : DAYS_DATA.filter(d => d.chinese !== question.chinese);
+
+      const shuffledOthers = shuffleArray(otherDays);
+      choices.push(shuffledOthers[0], shuffledOthers[1], shuffledOthers[2]);
+      choices = shuffleArray(choices);
+
+      // Bina butang pilihan jawapan di dalam HTML
+      const optionsContainer = document.getElementById('sp-options-container');
+      optionsContainer.innerHTML = '';
+
+      choices.forEach(choice => {
+        const btn = document.createElement('button');
+        btn.className = "w-full bg-slate-50 hover:bg-indigo-50 border-2 border-slate-200 active:border-indigo-400 rounded-2xl py-3 px-5 text-left transition duration-200 shadow-sm flex justify-between items-center transform active:scale-95";
+        
+        // Letak markup teks Cina dengan Pinyin di atasnya
+        btn.innerHTML = `
+          <div class="flex flex-col">
+            <span class="pinyin-text text-xs text-indigo-500 font-bold ${state.pinyinVisible ? '' : 'invisible'}">${choice.pinyin}</span>
+            <span class="text-xl font-bold text-slate-800">今天是${choice.chinese}</span>
+          </div>
+          <span class="text-sm bg-indigo-100 text-indigo-800 font-semibold px-2.5 py-1 rounded-full border border-indigo-200">Pilih</span>
+        `;
+
+        btn.onclick = () => selectSingleAnswer(choice, question, btn);
+        optionsContainer.appendChild(btn);
+      });
+
+      // Mulakan pemasa (Timer) bagi soalan ini (15 Saat)
+      startSingleTimer();
+    }
+
+    function startSingleTimer() {
+      clearInterval(state.single.timerInterval);
+      state.single.timerSecs = 15;
+      const timerDisplay = document.getElementById('sp-timer');
+      timerDisplay.innerText = `${state.single.timerSecs}s`;
+      timerDisplay.className = "font-bold text-sky-600";
+
+      state.single.timerInterval = setInterval(() => {
+        state.single.timerSecs--;
+        timerDisplay.innerText = `${state.single.timerSecs}s`;
+
+        if (state.single.timerSecs <= 5) {
+          timerDisplay.className = "font-bold text-rose-600 animate-pulse";
+        }
+
+        if (state.single.timerSecs <= 0) {
+          clearInterval(state.single.timerInterval);
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function handleTimeOut() {
+      playSound('wrong');
+      state.single.lives--;
+      document.getElementById('sp-lives').innerText = state.single.lives;
+
+      // Animasi goncang pada kad soalan
+      const qCard = document.getElementById('sp-question-card');
+      qCard.classList.add('animate-shake');
+      setTimeout(() => qCard.classList.remove('animate-shake'), 300);
+
+      if (state.single.lives <= 0) {
+        endGameSingle(false);
+      } else {
+        // Teruskan ke soalan seterusnya selepas delay pendek
+        state.single.currentQuestionIndex++;
+        setTimeout(() => loadSingleQuestion(), 1000);
+      }
+    }
+
+    function selectSingleAnswer(chosen, correct, buttonElement) {
+      clearInterval(state.single.timerInterval);
+
+      // Kunci semua butang sementara
+      const buttons = document.querySelectorAll('#sp-options-container button');
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (chosen.chinese === correct.chinese) {
+        // JAWAPAN BETUL!
+        playSound('correct');
+        speakText(`今天是${correct.chinese}`);
+        
+        buttonElement.classList.remove('border-slate-200', 'bg-slate-50', 'hover:bg-indigo-50');
+        buttonElement.classList.add('border-emerald-500', 'bg-emerald-50');
+        
+        state.single.score += 10;
+        state.single.correctCount++;
+        document.getElementById('sp-score').innerText = state.single.score;
+      } else {
+        // JAWAPAN SALAH!
+        playSound('wrong');
+        
+        buttonElement.classList.remove('border-slate-200', 'bg-slate-50', 'hover:bg-indigo-50');
+        buttonElement.classList.add('border-rose-500', 'bg-rose-50', 'animate-shake');
+        
+        // Cari dan tunjukkan jawapan yang betul
+        buttons.forEach(btn => {
+          if (btn.innerText.includes(`今天是${correct.chinese}`)) {
+            btn.classList.add('border-emerald-500', 'bg-emerald-50');
+          }
+        });
+
+        state.single.lives--;
+        document.getElementById('sp-lives').innerText = state.single.lives;
+      }
+
+      // Bersedia soalan seterusnya
+      setTimeout(() => {
+        if (state.single.lives <= 0) {
+          endGameSingle(false);
+        } else {
+          state.single.currentQuestionIndex++;
+          loadSingleQuestion();
+        }
+      }, 1500);
+    }
+
+    function endGameSingle(completedAll) {
+      clearInterval(state.single.timerInterval);
+      
+      const modal = document.getElementById('game-modal');
+      const title = document.getElementById('modal-title');
+      const subtitle = document.getElementById('modal-subtitle');
+      const icon = document.getElementById('modal-icon');
+      const statScore = document.getElementById('modal-stat-score');
+      const statAccuracy = document.getElementById('modal-stat-accuracy');
+      const retryBtn = document.getElementById('modal-retry-btn');
+
+      statScore.innerText = state.single.score;
+      const totalQuestionsPlayed = state.single.currentQuestionIndex;
+      const accuracy = totalQuestionsPlayed > 0 ? Math.round((state.single.correctCount / totalQuestionsPlayed) * 100) : 0;
+      statAccuracy.innerText = `${accuracy}%`;
+
+      if (state.single.lives > 0 && completedAll) {
+        playSound('victory');
+        icon.innerText = "🏆";
+        title.innerText = "Tahniah! Anda Menang!";
+        subtitle.innerText = "Luar biasa! Anda telah menjawab dengan hebat.";
+      } else {
+        playSound('gameover');
+        icon.innerText = "💀";
+        title.innerText = "Tamat Permainan!";
+        subtitle.innerText = "Nyawa anda telah habis. Jom cuba lagi untuk kuasai!";
+      }
+
+      retryBtn.onclick = () => {
+        modal.classList.add('hidden');
+        startSinglePlayer();
+      };
+
+      modal.classList.remove('hidden');
+    }
+
+
+    // --- LOGIK: MOD MULTIPLAYER (SPLIT SCREEN) ---
+    function startMultiplayer() {
+      state.multi.p1Score = 0;
+      state.multi.p2Score = 0;
+
+      document.getElementById('mp-p1-score').innerText = '0';
+      document.getElementById('mp-p2-score').innerText = '0';
+
+      showScreen('screen-multi');
+      generateNextMultiplayerQuestion(1);
+      generateNextMultiplayerQuestion(2);
+    }
+
+    function generateNextMultiplayerQuestion(playerNum) {
+      // Dapatkan soalan rawak
+      const randomDay = [...DAYS_DATA, SUNDAY_ALT][Math.floor(Math.random() * 8)];
+      
+      // Rawakkan pilihan jawapan (1 betul, 3 salah)
+      const correctDay = randomDay;
+      let options = [correctDay];
+      const others = (correctDay.chinese.includes("星期日") || correctDay.chinese.includes("星期天"))
+        ? DAYS_DATA.filter(d => !d.chinese.includes("星期日"))
+        : DAYS_DATA.filter(d => d.chinese !== correctDay.chinese);
+      const shuffledOthers = shuffleArray(others);
+      options.push(shuffledOthers[0], shuffledOthers[1], shuffledOthers[2]);
+      options = shuffleArray(options);
+
+      // Simpan status soalan mengikut pemain
+      if (playerNum === 1) {
+        state.multi.p1Question = correctDay;
+        state.multi.p1Options = options;
+        
+        // Tunjukkan di UI Pemain 1
+        document.getElementById('mp-p1-target').innerText = `"Hari ini ialah ${correctDay.malay}"`;
+        renderMultiplayerButtons(1);
+      } else {
+        state.multi.p2Question = correctDay;
+        state.multi.p2Options = options;
+
+        // Tunjukkan di UI Pemain 2
+        document.getElementById('mp-p2-target').innerText = `"Hari ini ialah ${correctDay.malay}"`;
+        renderMultiplayerButtons(2);
+      }
+    }
+
+    function renderMultiplayerButtons(playerNum) {
+      const container = document.getElementById(`mp-p${playerNum}-options`);
+      container.innerHTML = '';
+
+      const options = playerNum === 1 ? state.multi.p1Options : state.multi.p2Options;
+      const correct = playerNum === 1 ? state.multi.p1Question : state.multi.p2Question;
+
+      options.forEach(option => {
+        const btn = document.createElement('button');
+        
+        // Skema warna berbeza bagi P1 (Amber) dan P2 (Emerald)
+        const activeStyles = playerNum === 1 
+          ? "bg-amber-100 hover:bg-amber-200 text-amber-900 border-amber-300"
+          : "bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border-emerald-300";
+
+        btn.className = `${activeStyles} border-2 rounded-xl py-2 px-3 text-center transition duration-150 transform active:scale-95 flex flex-col items-center justify-center min-h-[60px]`;
+        
+        btn.innerHTML = `
+          <span class="pinyin-text text-[9px] block text-slate-500 font-bold ${state.pinyinVisible ? '' : 'invisible'}">${option.pinyin}</span>
+          <span class="text-sm font-bold block">${option.chinese}</span>
+        `;
+
+        btn.onclick = () => selectMultiplayerAnswer(playerNum, option, correct, btn);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectMultiplayerAnswer(playerNum, chosen, correct, btn) {
+      // Nyahaktifkan semua butang untuk pemain ini sahaja buat sementara
+      const buttons = document.querySelectorAll(`#mp-p${playerNum}-options button`);
+      buttons.forEach(b => b.disabled = true);
+
+      if (chosen.chinese === correct.chinese) {
+        // Betul!
+        playSound('correct');
+        btn.className = "bg-emerald-500 text-white font-bold border-2 border-emerald-600 rounded-xl py-2 px-3 text-center text-sm min-h-[60px] flex flex-col items-center justify-center";
+        
+        if (playerNum === 1) {
+          state.multi.p1Score++;
+          document.getElementById('mp-p1-score').innerText = state.multi.p1Score;
+        } else {
+          state.multi.p2Score++;
+          document.getElementById('mp-p2-score').innerText = state.multi.p2Score;
+        }
+      } else {
+        // Salah!
+        playSound('wrong');
+        btn.className = "bg-rose-500 text-white font-bold border-2 border-rose-600 rounded-xl py-2 px-3 text-center text-sm min-h-[60px] flex flex-col items-center justify-center animate-shake";
+        
+        // Tunjukkan yang betul
+        buttons.forEach(b => {
+          if (b.innerText.includes(correct.chinese)) {
+            b.className = "bg-emerald-500 text-white font-bold border-2 border-emerald-600 rounded-xl py-2 px-3 text-center text-sm min-h-[60px] flex flex-col items-center justify-center";
+          }
+        });
+      }
+
+      // Semak jika salah seorang sudah mencapai skor 5
+      setTimeout(() => {
+        if (state.multi.p1Score >= 5 || state.multi.p2Score >= 5) {
+          endGameMulti();
+        } else {
+          generateNextMultiplayerQuestion(playerNum);
+        }
+      }, 1000);
+    }
+
+    function endGameMulti() {
+      const modal = document.getElementById('game-modal');
+      const title = document.getElementById('modal-title');
+      const subtitle = document.getElementById('modal-subtitle');
+      const icon = document.getElementById('modal-icon');
+      const statScore = document.getElementById('modal-stat-score');
+      const statAccuracy = document.getElementById('modal-stat-accuracy');
+      const retryBtn = document.getElementById('modal-retry-btn');
+
+      playSound('victory');
+      icon.innerText = "👑";
+
+      if (state.multi.p1Score >= 5) {
+        title.innerText = "Pemain 1 Juara!";
+        subtitle.innerText = "Hebat! Pemain 1 telah menewaskan Pemain 2.";
+        statScore.innerText = `${state.multi.p1Score} - ${state.multi.p2Score}`;
+        statAccuracy.innerText = "P1 Unggul";
+      } else {
+        title.innerText = "Pemain 2 Juara!";
+        subtitle.innerText = "Hebat! Pemain 2 telah menewaskan Pemain 1.";
+        statScore.innerText = `${state.multi.p2Score} - ${state.multi.p1Score}`;
+        statAccuracy.innerText = "P2 Unggul";
+      }
+
+      retryBtn.onclick = () => {
+        modal.classList.add('hidden');
+        startMultiplayer();
+      };
+
+      modal.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
+
